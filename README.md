@@ -1,6 +1,6 @@
 # THA-Net: Motion-Aligned Sparse Trace Recovery with Persistence-Gated Decoding for Long-Window Event Stream Segmentation (IEEE TCSVT 2026)
 
-[Paper](https://ieeexplore.ieee.org/document/11737647) · [Pretrained weights](checkpoints/best.pth) · [Configuration](configs/THA-Net.yaml)
+[Paper](https://ieeexplore.ieee.org/document/11737647) · [Weights](checkpoints/best.pth) · [Configuration](configs/THA-Net.yaml)
 
 THA-Net recovers the motion traces of tiny UAVs in long event streams. It aggregates sparse features along candidate trajectories and uses a persistence gate to suppress background activity that repeatedly triggers events at the same location.
 
@@ -79,7 +79,7 @@ For detection probability (Pd) and false alarm rate (Fa), we follow the [EV-UAV 
 To improve model performance, we optimized the implementation and training strategy. The table below reports the results of the optimized model on the EV-UAV test set.
 
 | Model | IoU (%) ↑ | ACC (%) ↑ | Pd (%) ↑ | Fa (×10⁻⁴) ↓ |
-|---|---:|---:|---:|---:|
+|:---:|:---:|:---:|:---:|:---:|
 | THA-Net | 89.32 | 96.46 | 95.07 | 0.0779 |
 
 ## Citation
