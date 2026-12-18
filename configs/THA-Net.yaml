@@ -1,0 +1,40 @@
+seed: 37
+data:
+  root: datasets/EV-UAV
+  resolution: [346, 260]
+  window_ms: 8000
+  max_events: 500000  # Training only
+  voxel_size: [2, 2, 16]
+  augmentation: true
+model:
+  input_channels: 4
+  base_channels: 12
+  bottleneck_channels: 80
+  motion_hypotheses: 4
+  trace_offsets: [-4, -2, 0, 2, 4]
+  max_motion: 2.0
+  temporal_penalty: 0.05
+  persistence_exponent: 1.5
+  persistence_hidden: 64
+loss:
+  focal_alpha: 0.75
+  focal_gamma: 2.0
+  dice_weight: 0.5
+  motion_weight: 0.05
+  persistence_weight: 0.1
+  persistence_activity_threshold: 0.6
+  motion_pair_time: 256
+  motion_pair_radius: 16
+train:
+  epochs: 50
+  batch_size: 1
+  workers: 3
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  grad_clip: 10.0
+  amp: true
+  output_dir: outputs
+evaluation:
+  threshold: 0.9
+  slice_ms: 50
+  coverage_threshold: 0.0001
